@@ -1,0 +1,4 @@
+['remote "ecom"']
+    url = s3://s3-student-mle-20251120-23dfed9b96
+    endpointurl = https://storage.yandexcloud.net
+    version_aware = true
