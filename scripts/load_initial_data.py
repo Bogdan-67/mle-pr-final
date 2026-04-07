@@ -9,6 +9,7 @@ def create_connection():
     conn = create_engine(os.environ.get('CONNECTION_STRING'), connect_args={'sslmode':'require'})
     return conn
 
+# Загрузка исходных данных
 def load_data():
     with open('params.yaml', 'r') as f:
         params = yaml.safe_load(f)

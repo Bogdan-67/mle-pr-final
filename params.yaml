@@ -1,3 +1,4 @@
 events_index_col: event_id
 category_tree_index_col: categoryid
 item_properties_index_col: prop_id
+data_store_index_col: event_id
