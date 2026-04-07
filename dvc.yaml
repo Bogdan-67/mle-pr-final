@@ -1,0 +1,13 @@
+stages:
+  load_data:
+    cmd: python scripts/load_data.py
+    deps:
+      - scripts/load_data.py
+    params:
+      - events_index_col
+      - category_tree_index_col
+      - item_properties_index_col
+    outs:
+      - data/events.csv
+      - data/category_tree.csv
+      - data/item_properties.csv
