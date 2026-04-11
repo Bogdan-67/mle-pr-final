@@ -8,9 +8,9 @@ stages:
       - category_tree_index_col
       - item_properties_index_col
     outs:
-      - data/events.csv
-      - data/category_tree.csv
-      - data/item_properties.csv
+      - data/initial/events.csv
+      - data/initial/category_tree.csv
+      - data/initial/item_properties.csv
 
   load_train_data:
     cmd: python scripts/load_train_data.py
@@ -19,4 +19,5 @@ stages:
     params:
       - data_store_index_col
     outs:
-      - data/train_data.csv
+      - data/train/events.csv
+      - data/train/items.csv

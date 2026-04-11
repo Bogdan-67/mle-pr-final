@@ -78,21 +78,25 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Получение данных (DVC)
+### 3. Настройка переменных окружения
+
+Подготовьте переменные окружения, скопировав пример (для подключения к БД и сервисам). Отредактируйте `.env` по необходимости.
+
+```bash
+# Для Linux
+cat .env.example > .env
+export $(cat .env | xargs)
+
+# Для Windows (PowerShell)
+Get-Content .env | ForEach-Object { if ($_ -notmatch '^#|^$') { $name, $value = $_ -split '=', 2; [System.Environment]::SetEnvironmentVariable($name, $value, "Process") } }
+```
+
+### 4. Получение данных (DVC)
 
 Скачайте датасеты проекта, настроенные для версионирования в DVC:
 
 ```bash
 dvc pull
-```
-
-### 4. Настройка переменных окружения
-
-Подготовьте переменные окружения, скопировав пример (для подключения к БД и сервисам). Отредактируйте `.env` по необходимости.
-
-```bash
-cat .env.example > .env
-export $(cat .env | xargs)
 ```
 
 ### 5. Запуск сервисов проекта
