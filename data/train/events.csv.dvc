@@ -1,0 +1,9 @@
+outs:
+- md5: bc87b5c75639a8d08238484a0c71d6e6
+  size: 401574413
+  hash: md5
+  path: events.csv
+  cloud:
+    ecom:
+      etag: 4279709c369f8370ce1b8963edaec542-8
+      version_id: 00064F2F57AEF842

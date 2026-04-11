@@ -3,3 +3,7 @@ outs:
   size: 94237913
   hash: md5
   path: events.csv
+  cloud:
+    ecom:
+      etag: fddaf7c1c6a9df23a726500a08ffdd7e
+      version_id: 00064F2F57037D75

@@ -3,3 +3,7 @@ outs:
   size: 893245624
   hash: md5
   path: item_properties.csv
+  cloud:
+    ecom:
+      etag: 0d7c5451e843235ca0b984644d11b91b-18
+      version_id: 00064F2F587A15D0
