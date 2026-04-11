@@ -60,6 +60,7 @@ huey==2.6.0
 idna==3.11
 importlib-metadata==6.11.0
 importlib_resources==6.5.2
+implicit==0.7.2
 ipykernel==7.1.0
 ipython==8.38.0
 ipywidgets==8.1.1
