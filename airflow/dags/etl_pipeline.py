@@ -53,6 +53,12 @@ def transform():
 
         events = events.rename(columns={'visitorid': 'user_id', 'itemid': 'item_id'})
 
+        is_duplicates = events.duplicated()
+        print("Удалено дубликатов:", is_duplicates.sum())
+        events = events[~is_duplicates].reset_index(drop=True)
+
+        events = events.dropna(subset=['timestamp', 'user_id', 'item_id', 'event'], ignore_index=True)
+
         events.to_sql('events_cleaned', hook.get_sqlalchemy_engine(), if_exists='append', index=False)
         
         return True
@@ -77,6 +83,12 @@ def transform():
             return False
 
         items = item_props.rename(columns={'itemid': 'item_id'})
+
+        is_duplicates = items.duplicated()
+        print("Удалено дубликатов:", is_duplicates.sum())
+        items = items[~is_duplicates].reset_index(drop=True)
+
+        items = items.dropna(subset=['timestamp', 'item_id'], ignore_index=True)
 
         items.to_sql('items_cleaned', hook.get_sqlalchemy_engine(), if_exists='append', index=False)
         
