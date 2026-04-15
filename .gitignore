@@ -11,6 +11,7 @@ __pycache__/
 *.parquet
 *.pkl
 *.npz
+*.tmp
 
 # Distribution / packaging
 .Python
@@ -127,14 +128,24 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
+# Optuna databases
+*.db
+*.sqlite
+optuna/
+
 # Environments
 .env
 .venv
 env/
 venv/
+venv_linux/
 ENV/
 env.bak/
 venv.bak/
+
+assets/artifacts/
+models/
+catboost_info
 
 # Spyder project settings
 .spyderproject

@@ -20,30 +20,3 @@ stages:
         ecom:
           etag: fb8283537a05f8a4973e19dbd174ce7f-23
           version_id: 00064F2F596519B7
-  load_initial_data:
-    cmd: python scripts/load_initial_data.py
-    deps:
-    - path: scripts/load_initial_data.py
-      hash: md5
-    outs:
-    - path: data/initial/category_tree.csv
-      hash: md5
-      size: 14454
-      cloud:
-        ecom:
-          etag: f0e1eb878ae66209004112f6355d7e83
-          version_id: 00064F2F57051863
-    - path: data/initial/events.csv
-      hash: md5
-      size: 94237913
-      cloud:
-        ecom:
-          etag: fddaf7c1c6a9df23a726500a08ffdd7e
-          version_id: 00064F2F57037D75
-    - path: data/initial/item_properties.csv
-      hash: md5
-      size: 893245624
-      cloud:
-        ecom:
-          etag: 0d7c5451e843235ca0b984644d11b91b-18
-          version_id: 00064F2F587A15D0

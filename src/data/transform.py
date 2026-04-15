@@ -15,10 +15,12 @@ def load_data():
         params = yaml.safe_load(f)
 
     conn = create_connection()
-    train_data = pd.read_sql("SELECT * FROM data_store", conn, index_col=params['data_store_index_col'])
+    events = pd.read_sql("SELECT * FROM events_store", conn, index_col=params['events_store_index_col'])
+    items = pd.read_sql("SELECT * FROM items_store", conn, index_col=params['items_store_index_col'])
 
     os.makedirs('data', exist_ok=True)
-    train_data.to_csv('data/train_data.csv', index=True)
+    events.to_csv('data/train/events.csv', index=True)
+    items.to_csv('data/train/items.csv', index=True)
 
     conn.dispose()
 

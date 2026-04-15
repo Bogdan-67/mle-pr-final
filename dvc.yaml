@@ -1,23 +1,92 @@
 stages:
-  load_initial_data:
-    cmd: python scripts/load_initial_data.py
+  extract_data:
+    cmd: python src/data/extract.py
     deps:
-      - scripts/load_initial_data.py
-    params:
-      - events_index_col
-      - category_tree_index_col
-      - item_properties_index_col
+      - src/data/extract.py
     outs:
-      - data/initial/events.csv
-      - data/initial/category_tree.csv
-      - data/initial/item_properties.csv
+      - data/raw/events.parquet
+      - data/raw/category_tree.parquet
+      - data/raw/items.parquet
 
-  load_train_data:
-    cmd: python scripts/load_train_data.py
+  build_encoders:
+    cmd: python src/models/build_encoders.py
     deps:
-      - scripts/load_train_data.py
-    params:
-      - data_store_index_col
+      - data/raw/events.parquet
+      - data/raw/category_tree.parquet
+      - data/raw/items.parquet
     outs:
-      - data/train/events.csv
-      - data/train/items.csv
+      - assets/artifacts/encoders/user_encoder.pkl
+      - assets/artifacts/encoders/item_encoder.pkl
+
+  top_popular:
+    cmd: python src/models/top_popular.py
+    deps:
+      - data/raw/events.parquet
+    outs:
+      - data/candidates/top_popular.parquet
+
+  train_retrieval:
+    cmd: python src/models/train_als.py && python src/models/train_bm25.py
+    deps:
+      - data/raw/events.parquet
+      - data/raw/items.parquet
+      - assets/artifacts/encoders/user_encoder.pkl
+      - assets/artifacts/encoders/item_encoder.pkl
+    outs:
+      - data/candidates/als_candidates.parquet
+      - data/candidates/bm25_candidates.parquet
+      - models/als_model.npz
+      - models/bm25_model.pkl
+
+  split_events:
+    cmd: python src/features/split_events.py
+    deps:
+      - data/raw/events.parquet
+    outs:
+      - data/train/train_events.parquet
+      - data/train/events_labels.parquet
+      - data/train/events_val.parquet
+
+  build_features:
+    cmd: python src/features/build_features.py
+    deps:
+      - data/raw/items.parquet
+      - data/train/train_events.parquet
+      - data/train/events_labels.parquet
+      - data/train/events_val.parquet
+      - src/features/build_features.py
+    outs:
+      - data/features/user_features_train.parquet
+      - data/features/user_features_test.parquet
+      - data/features/item_features_train.parquet
+      - data/features/item_features_test.parquet
+      - data/features/interaction_features_train.parquet
+      - data/features/interaction_features_test.parquet
+
+  generate_candidates:
+    cmd: python src/models/candidates.py
+    deps:
+      - data/train/train_events.parquet
+      - data/train/events_labels.parquet
+      - data/train/events_val.parquet
+      - data/candidates/als_candidates.parquet
+      - data/candidates/bm25_candidates.parquet
+      - data/candidates/top_popular.parquet
+      - data/features/user_features_train.parquet
+      - data/features/user_features_test.parquet
+      - data/features/item_features_train.parquet
+      - data/features/item_features_test.parquet
+      - data/features/interaction_features_train.parquet
+      - data/features/interaction_features_test.parquet
+    outs:
+      - data/train/candidates.parquet
+      - data/train/candidates_train.parquet
+      - data/train/candidates_test.parquet
+
+  train_ranker:
+    cmd: python src/models/train_ranker.py
+    deps:
+      - data/train/candidates_train.parquet
+      - data/train/candidates_test.parquet
+    outs:
+      - assets/artifacts/ranker_feature_importance.csv

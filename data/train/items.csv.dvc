@@ -1,9 +1,0 @@
-outs:
-- md5: c63391f2a5267f44b214d5e048e7e907
-  size: 1201712100
-  hash: md5
-  path: items.csv
-  cloud:
-    ecom:
-      etag: fb8283537a05f8a4973e19dbd174ce7f-23
-      version_id: 00064F2F596519B7

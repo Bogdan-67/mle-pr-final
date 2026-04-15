@@ -2,3 +2,56 @@ events_index_col: event_id
 category_tree_index_col: categoryid
 item_properties_index_col: prop_id
 data_store_index_col: event_id
+
+als:
+  factors: 208
+  regularization: 0.005203636549572494
+  iterations: 16
+  alpha: 29.55820673825889
+
+bm25:
+  K: 20
+  K1: 1.2
+  B: 0.75
+
+model_name: ecom_catboost_ranker
+
+ranker_params:
+  iterations: 2000
+  learning_rate: 0.03
+  depth: 6
+  loss_function: 'YetiRank'
+  custom_metric: ['NDCG:top=5', 'PrecisionAt:top=5']
+  random_seed: 42
+
+# models
+models_dir: models
+# raw data
+data_raw_dir: data/raw
+events_path: data/raw/events.parquet
+items_path: data/raw/items.parquet
+category_tree_path: data/raw/category_tree.parquet
+# encoders
+artifacts_dir: assets/artifacts
+encoders_path: assets/artifacts/encoders
+# features
+features_dir: data/features
+user_features_train_path: data/features/user_features_train.parquet
+user_features_test_path: data/features/user_features_test.parquet
+item_features_train_path: data/features/item_features_train.parquet
+item_features_test_path: data/features/item_features_test.parquet
+interaction_features_train_path: data/features/interaction_features_train.parquet
+interaction_features_test_path: data/features/interaction_features_test.parquet
+# events
+train_dir: data/train
+train_events_path: data/train/train_events.parquet
+events_labels_path: data/train/events_labels.parquet
+events_val_path: data/train/events_val.parquet
+# train candidates
+candidates_dir: data/candidates
+als_candidates_path: data/candidates/als_candidates.parquet
+bm25_candidates_path: data/candidates/bm25_candidates.parquet
+top_popular_path: data/candidates/top_popular.parquet
+candidates_path: data/train/candidates.parquet
+candidates_train_path: data/train/candidates_train.parquet
+candidates_test_path: data/train/candidates_test.parquet

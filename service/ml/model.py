@@ -1,5 +1,4 @@
 import joblib
-from pathlib import Path
 
 class RecModel:
     def __init__(self):
